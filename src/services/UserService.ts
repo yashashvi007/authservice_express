@@ -34,7 +34,7 @@ export class UserService {
   }
 
   async findByEmail(email: string): Promise<User | null> {
-    return await this.userRepository.findOne({ where: { email } });
+    return await this.userRepository.findOne({ where: { email }, relations: { tenant: true } });
   }
 
   async findById(id: number): Promise<User | null> {
